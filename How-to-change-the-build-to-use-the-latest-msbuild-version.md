@@ -35,4 +35,4 @@ IF /I "%IN_PLACE_DEPLOYMENT%" NEQ "1" (
   call :ExecuteCmd <b>"%MSBUILD_16_DIR%\MSBuild.exe"</b> "%DEPLOYMENT_SOURCE%csprojpath" /nologo /verbosity:m /t:Build /p:AutoParameterizationWebConfigConnectionStrings=false;Configuration=Release;UseSharedCompilation=false /p:SolutionDir="%DEPLOYMENT_SOURCE%\solnpath\\" %SCM_BUILD_ARGS%
 )
 </pre>
-6. Go to App Service > Deployment Center -> Sync
+6. Go to App Service > Deployment > Deployment Center. Click Sync button.
