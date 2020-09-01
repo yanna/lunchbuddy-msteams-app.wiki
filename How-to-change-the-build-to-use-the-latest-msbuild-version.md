@@ -12,10 +12,11 @@ All packages listed in packages.config are already installed.
 2. Go to your App Service > Deployment Tools\Advanced Tools (Left menu options) > Click Go link on the right
 (todo insert pic)
 
-1. Now you're in the Kudu environment. Click Debug Console > CMD on the top menu.
-1. Navigate to D:\home\site\deployments\tools\deploy.cmd
+3. Now you're in the Kudu environment. Click Debug Console > CMD on the top menu.
+4. Navigate to D:\home\site\deployments\tools\deploy.cmd
 (todo insert pic)
-1. In the script, make the modifications in bold. 
+
+5. In the script, make the modifications in bold. 
 
 <pre>
 :: 1. Restore NuGet packages
@@ -34,5 +35,4 @@ IF /I "%IN_PLACE_DEPLOYMENT%" NEQ "1" (
   call :ExecuteCmd <b>"%MSBUILD_16_DIR%\MSBuild.exe"</b> "%DEPLOYMENT_SOURCE%csprojpath" /nologo /verbosity:m /t:Build /p:AutoParameterizationWebConfigConnectionStrings=false;Configuration=Release;UseSharedCompilation=false /p:SolutionDir="%DEPLOYMENT_SOURCE%\solnpath\\" %SCM_BUILD_ARGS%
 )
 </pre>
-
-1. Go to App Service > Deployment Center -> Sync
+6. Go to App Service > Deployment Center -> Sync
